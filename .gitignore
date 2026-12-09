@@ -1,0 +1,23 @@
+# raw survey data (large; download instructions in README)
+data/raw/
+data/raw_2026/
+data/processed/
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# models
+*.zip
+results/models/
+
+# local / os
+*.pdf
+Desktop.ini
+.DS_Store
+
+# internal notes / assignment brief
+ILERLEME.md
+*.docx
+docs/
