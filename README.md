@@ -82,7 +82,7 @@ training split only; the test set is always 100 % real data.
 │   └── evaluate.py      # metrics for the imbalanced 3-class problem
 ├── figures/             # all generated plots
 ├── results/             # metric tables (csv/json), predicted probabilities
-├── data/raw/            # survey files (not in git, see below)
+├── data/raw/            # survey data (CSV zipped to stay under the GitHub file limit)
 └── requirements.txt
 ```
 
@@ -92,8 +92,8 @@ training split only; the test set is always 100 % real data.
 pip install -r requirements.txt
 ```
 
-1. Download `survey_results_public.csv` and `survey_results_schema.csv` (2024) from
-   <https://survey.stackoverflow.co/> into `data/raw/`.
+1. Unzip `data/raw/survey_results_public.csv.zip` into `data/raw/` (the CSV is zipped to stay under the
+   GitHub file size limit). Original source: <https://survey.stackoverflow.co/>, ODbL licence.
 2. Run the notebooks in order `01` → `05` (each one saves what the next one needs in `data/processed/`).
 
 Approximate run times on a laptop CPU (i7, 32 GB): 01 < 1 min, 02 ≈ 15 min (KNN & MICE),
