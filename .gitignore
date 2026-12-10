@@ -1,6 +1,5 @@
 # raw survey CSV is too big for GitHub; the zipped copy is committed instead
 data/raw/survey_results_public.csv
-data/processed/
 
 # python / jupyter
 __pycache__/

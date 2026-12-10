@@ -83,6 +83,7 @@ training split only; the test set is always 100 % real data.
 ├── figures/             # all generated plots
 ├── results/             # metric tables (csv/json), predicted probabilities
 ├── data/raw/            # survey data (CSV zipped to stay under the GitHub file limit)
+├── data/processed/      # intermediate outputs of the notebooks (clean, imputed, encoded, synthetic data)
 └── requirements.txt
 ```
 
@@ -95,6 +96,8 @@ pip install -r requirements.txt
 1. Unzip `data/raw/survey_results_public.csv.zip` into `data/raw/` (the CSV is zipped to stay under the
    GitHub file size limit). Original source: <https://survey.stackoverflow.co/>, ODbL licence.
 2. Run the notebooks in order `01` → `05` (each one saves what the next one needs in `data/processed/`).
+   The `data/processed/` files are also committed, so any single notebook can be run on its own without
+   running the earlier ones first.
 
 Approximate run times on a laptop CPU (i7, 32 GB): 01 < 1 min, 02 ≈ 15 min (KNN & MICE),
 03 ≈ 12 min (CTGAN), 04 ≈ 16 min (Optuna), 05 ≈ 24 min (TabNet). Random seed: 42.
