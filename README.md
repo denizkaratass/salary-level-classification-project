@@ -14,15 +14,17 @@ synthetic data generation with two techniques, and a comparative study of three 
 | Perceptron (baseline) | 0.571 | 0.602 | 0.764 | 0.589 | 0.440 |
 | **LightGBM + Optuna** | **0.744** | **0.761** | **0.904** | **0.819** | **0.675** |
 | TabNet | 0.708 | 0.719 | 0.876 | 0.775 | 0.659 |
-| LightGBM + SMOTENC augmentation | 0.747 | 0.760 | 0.901 | 0.810 | 0.691 |
+| LightGBM + SMOTENC (balanced class weights) | 0.747 | 0.760 | 0.901 | 0.810 | 0.691 |
 
 * **What drives a developer's salary?** `country` (46 % of LightGBM's gain) and professional experience
   (`years_coding_pro`, `work_experience_years`) dominate; company size, role and employment type follow.
   TabNet's attention masks agree on the same top features.
 * **Imputation:** MICE reconstructs hidden values best (RMSE 0.63 vs 1.02 for median/mode); downstream LightGBM
   scores are equal for all imputers (trees are robust to the fill method).
-* **Synthetic data:** SMOTENC is more faithful (mean KS 0.08 vs 0.18) and the better augmenter (High-class F1
-  0.675 → 0.691); CTGAN can build a fully synthetic training set reaching **75 %** of the real-data Macro F1 (TSTR/TRTR).
+* **Synthetic data:** SMOTENC is more faithful on average (mean KS 0.08 vs 0.18), but it over-represents common
+  categories (USA: 67 % of real vs 96 % of synthetic High earners). Its augmentation effect is very small: with the
+  same class weights the High-class F1 rises by only about 0.003 (0.675 → 0.678 unweighted, 0.688 → 0.691 balanced),
+  so the main models are trained on real data only. CTGAN can build a fully synthetic training set reaching **75 %** of the real-data Macro F1 (TSTR/TRTR).
 * Errors of LightGBM and TabNet are almost only between neighbouring classes (Low↔High ≤ 3 %).
 
 ![Final metrics](figures/final_metrics.png)
@@ -79,7 +81,8 @@ training split only; the test set is always 100 % real data.
 │   ├── config.py        # paths, seed, selected columns, mappings
 │   ├── data_prep.py     # loading, cleaning, feature engineering, anomaly checks
 │   ├── preprocess.py    # split, target, MissingValueImputer, encoder
-│   └── evaluate.py      # metrics for the imbalanced 3-class problem
+│   ├── evaluate.py      # metrics for the imbalanced 3-class problem
+│   └── plot_features.py # charts of all 34 features (missing share, importance)
 ├── figures/             # all generated plots
 ├── results/             # metric tables (csv/json), predicted probabilities
 ├── data/raw/            # survey data (CSV zipped to stay under the GitHub file limit)
@@ -140,7 +143,8 @@ Metrics: Macro F1, Weighted F1, ROC-AUC (one-vs-rest), PR-AUC; accuracy only for
 | 6 | Normalised confusion matrices (3 models) | [`fig6_confusion_matrices.png`](figures/fig6_confusion_matrices.png) |
 
 Additional figures: salary distribution, MVI comparison, Perceptron learning-rate curves, Optuna history,
-LightGBM importance, TabNet loss curves, categorical real-vs-synthetic shares.
+LightGBM importance, TabNet loss curves, categorical real-vs-synthetic shares, and all 34 features at a glance
+([`all_features_overview.png`](figures/all_features_overview.png)).
 
 ### Plot 1 · Missingness
 ![Plot 1](figures/fig1_missingness.png)
